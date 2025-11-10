@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard</title>
+    <link rel="stylesheet" href="dashboard.css"> 
+</head>
+<body>
+
+    <div class="dashboard-layout">
+        
+        <div class="sidebar">
+            <h3 class="sidebar-title">Menú Principal</h3>
+            
+            <ul class="menu-list">
+                <li><a href="#" id="inicio-link">Inicio</a></li>
+                <li><a href="#" id="ia-link">Preguntar a la IA</a></li>
+                <li><a href="#" id="simular-link">Simular cliente</a></li>
+                <li><a href="#" id="feedback-link">Feedback</a></li>
+            </ul>
+            
+            <a href="#" id="logout-button" class="logout-button">Cerrar Sesión</a>
+        </div>
+        
+        <div class="main-content">
+            
+            <h1 id="user-greeting">Bienvenido, Usuario</h1> 
+            
+            
+            <div class="minerva-intro">
+                <img src="assets/logo-minerva.png" alt="Minerva Logo" class="minerva-logo">
+                <div class="intro-text">
+                  <h3>Conoce a Minerva</h3>
+                  <p>Tu asistente inteligente en telecomunicaciones. Estoy aquí para ayudarte a resolver problemas, aprender y mejorar tu atención al cliente. 💡</p>
+                </div>
+            </div>
+            <div id="content-area" class="content-area">
+                <h3>Selecciona una opción para comenzar:</h3>
+                <p>Usa el menú lateral para navegar entre las herramientas de simulación y chat con la IA.</p>
+            </div>
+        </div>
+    </div>
+    <div class="minerva-assistant" id="minerva-assistant">
+        <img src="assets/logo-minerva.png" alt="Minerva" class="assistant-avatar">
+        <div class="assistant-bubble" id="assistant-bubble">
+          👋 ¡Hola! Soy Minerva, ¿necesitas ayuda?
+        </div>
+      </div>
+    <script type="module" src="./dashboard.js"></script> 
+</body>
+</html>

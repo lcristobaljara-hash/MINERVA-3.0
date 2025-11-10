@@ -1,0 +1,537 @@
+/* === Dashboard general === */
+body {
+  margin: 0;
+  font-family: "Segoe UI", sans-serif;
+  background-color: #f4f6f8;
+  display: flex;
+  height: 100vh;
+}
+
+/* === Layout principal === */
+.dashboard-layout {
+  display: flex;
+  width: 100%;
+  height: 100%;
+}
+
+/* === Sidebar lateral === */
+.sidebar {
+  width: 230px;
+  background-color: #1a237e;
+  color: white;
+  display: flex;
+  flex-direction: column;
+  padding: 20px;
+  box-shadow: 2px 0 10px rgba(0,0,0,0.2);
+}
+
+.sidebar-title {
+  text-align: center;
+  margin-bottom: 20px;
+  font-size: 1.3rem;
+  letter-spacing: 1px;
+  border-bottom: 2px solid rgba(255,255,255,0.3);
+  padding-bottom: 10px;
+}
+
+.menu-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  flex: 1;
+}
+
+.menu-list li {
+  margin: 15px 0;
+}
+
+.menu-list a {
+  color: white;
+  text-decoration: none;
+  font-weight: 500;
+  display: block;
+  padding: 8px 12px;
+  border-radius: 6px;
+  transition: background 0.3s;
+}
+
+.menu-list a:hover {
+  background-color: rgba(255,255,255,0.2);
+}
+
+/* === Botón de logout === */
+.logout-button {
+  background-color: #dc3545;
+  color: white;
+  text-align: center;
+  text-decoration: none;
+  padding: 10px 0;
+  border-radius: 8px;
+  font-weight: 600;
+  transition: background 0.3s;
+}
+
+.logout-button:hover {
+  background-color: #b52d3a;
+}
+
+/* === Contenido principal === */
+.main-content {
+  flex: 1;
+  padding: 40px;
+  overflow-y: auto;
+}
+
+#user-greeting {
+  font-size: 1.8rem;
+  color: #1a237e;
+  margin-bottom: 10px;
+}
+
+.content-area {
+  margin-top: 25px;
+  padding: 25px;
+  background-color: white;
+  border-radius: 12px;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+}
+
+.content-area h3 {
+  color: #1a237e;
+  margin-bottom: 10px;
+}
+
+.content-area p {
+  margin-bottom: 15px;
+  color: #333;
+  line-height: 1.6;
+}
+/* ====== Preguntar a la IA (Chat) ====== */
+.chat-box {
+  display: flex;
+  flex-direction: column;
+  background-color: #ffffff;
+  border-radius: 12px;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+  padding: 20px;
+  margin-top: 20px;
+  height: 400px;
+  max-height: 500px;
+}
+
+.chat-output {
+  flex: 1;
+  overflow-y: auto;
+  margin-bottom: 15px;
+  padding-right: 10px;
+}
+
+.chat-output p {
+  margin: 10px 0;
+  padding: 10px 14px;
+  border-radius: 8px;
+  max-width: 80%;
+  line-height: 1.4;
+  font-size: 15px;
+}
+
+.user-message {
+  background-color: #e3f2fd;
+  align-self: flex-end;
+  text-align: right;
+}
+
+.ia-message {
+  background-color: #ede7f6;
+  color: #1a237e;
+  align-self: flex-start;
+}
+
+.chat-input {
+  display: flex;
+  gap: 10px;
+}
+
+.chat-input input {
+  flex: 1;
+  padding: 10px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+}
+
+.chat-input button {
+  padding: 10px 15px;
+  background-color: #1a237e;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: background-color 0.3s;
+}
+
+.chat-input button:hover {
+  background-color: #303f9f;
+}
+/* ====== Simular Cliente Avanzado ====== */
+.simulation-box {
+  background-color: #ffffff;
+  border-radius: 12px;
+  padding: 20px;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+  margin-top: 20px;
+}
+
+.simulation-settings {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 15px;
+  margin-bottom: 20px;
+}
+
+.setting-group {
+  display: flex;
+  flex-direction: column;
+}
+
+.setting-group label {
+  font-weight: 600;
+  margin-bottom: 5px;
+  color: #333;
+}
+
+.setting-group select,
+.setting-group input {
+  padding: 8px;
+  border-radius: 6px;
+  border: 1px solid #ccc;
+}
+
+#start-simulation {
+  grid-column: 1 / -1;
+  padding: 10px;
+  background-color: #1a237e;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: background-color 0.3s;
+}
+
+#start-simulation:hover {
+  background-color: #303f9f;
+}
+
+.simulation-chat {
+  display: flex;
+  flex-direction: column;
+}
+
+.hidden {
+  display: none;
+}
+
+/* ====== Evaluación Automática ====== */
+.evaluation-box {
+  background-color: #e8f5e9;
+  border-left: 5px solid #2e7d32;
+  border-radius: 10px;
+  padding: 15px;
+  margin-top: 20px;
+  color: #2e7d32;
+}
+
+.evaluation-box h4 {
+  margin-bottom: 10px;
+  color: #1b5e20;
+}
+/* === Dashboard general === */
+body {
+  margin: 0;
+  font-family: "Segoe UI", sans-serif;
+  background-color: #f4f6f8;
+  display: flex;
+  height: 100vh;
+}
+
+/* === Layout principal === */
+.dashboard-layout {
+  display: flex;
+  width: 100%;
+  height: 100%;
+}
+
+/* === Sidebar lateral === */
+.sidebar {
+  width: 230px;
+  background-color: #1a237e;
+  color: white;
+  display: flex;
+  flex-direction: column;
+  padding: 20px;
+  box-shadow: 2px 0 10px rgba(0,0,0,0.2);
+}
+
+.sidebar-title {
+  text-align: center;
+  margin-bottom: 20px;
+  font-size: 1.3rem;
+  letter-spacing: 1px;
+  border-bottom: 2px solid rgba(255,255,255,0.3);
+  padding-bottom: 10px;
+}
+
+.menu-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  flex: 1;
+}
+
+.menu-list li {
+  margin: 15px 0;
+}
+
+.menu-list a {
+  color: white;
+  text-decoration: none;
+  font-weight: 500;
+  display: block;
+  padding: 8px 12px;
+  border-radius: 6px;
+  transition: background 0.3s;
+}
+
+.menu-list a:hover {
+  background-color: rgba(255,255,255,0.2);
+}
+
+/* === Botón de logout === */
+.logout-button {
+  background-color: #dc3545;
+  color: white;
+  text-align: center;
+  text-decoration: none;
+  padding: 10px 0;
+  border-radius: 8px;
+  font-weight: 600;
+  transition: background 0.3s;
+}
+
+.logout-button:hover {
+  background-color: #b52d3a;
+}
+
+/* === Contenido principal === */
+.main-content {
+  flex: 1;
+  padding: 40px;
+  overflow-y: auto;
+}
+
+#user-greeting {
+  font-size: 1.8rem;
+  color: #1a237e;
+  margin-bottom: 10px;
+}
+
+.content-area {
+  margin-top: 25px;
+  padding: 25px;
+  background-color: white;
+  border-radius: 12px;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+}
+
+.content-area h3 {
+  color: #1a237e;
+  margin-bottom: 10px;
+}
+
+.content-area p {
+  margin-bottom: 15px;
+  color: #333;
+  line-height: 1.6;
+}
+/* === Asistente flotante de Minerva === */
+/* === Asistente flotante de Minerva === */
+.minerva-assistant {
+  position: fixed;
+  bottom: 25px;
+  right: 25px;
+  display: flex;
+  align-items: center;
+  cursor: grab;
+  z-index: 1000;
+  user-select: none;
+  animation: appearAssistant 0.8s ease-out;
+}
+
+.minerva-assistant.dragging {
+  cursor: grabbing;
+  opacity: 0.85;
+  transition: none;
+}
+
+@keyframes appearAssistant {
+  from { opacity: 0; transform: translateY(30px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.assistant-avatar {
+  width: 70px;
+  height: 70px;
+  border-radius: 50%;
+  box-shadow: 0 0 12px rgba(26, 35, 126, 0.6);
+  animation: pulseGlow 2.5s infinite alternate ease-in-out;
+  transition: transform 0.3s;
+}
+
+.assistant-avatar:hover {
+  transform: scale(1.1);
+}
+
+@keyframes pulseGlow {
+  from { box-shadow: 0 0 10px rgba(26, 35, 126, 0.4); }
+  to { box-shadow: 0 0 20px rgba(63, 81, 181, 0.8); }
+}
+
+.assistant-bubble {
+  background-color: white;
+  color: #1a237e;
+  font-weight: 500;
+  padding: 10px 15px;
+  border-radius: 20px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+  margin-right: 12px;
+  opacity: 0;
+  transform: translateX(10px);
+  transition: all 0.4s ease;
+  pointer-events: none;
+}
+
+.minerva-assistant:hover .assistant-bubble {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+.minerva-assistant.dragging {
+  cursor: grabbing;
+  opacity: 0.85;
+  transition: none;
+}
+/* === Presentación de Minerva en el dashboard === */
+.minerva-intro {
+  display: flex;
+  align-items: center;
+  background: white;
+  border-radius: 12px;
+  padding: 20px 25px;
+  margin: 25px 0 10px 0;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+  animation: fadeIn 0.8s ease-out;
+}
+
+.minerva-logo {
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  margin-right: 20px;
+  box-shadow: 0 0 15px rgba(26,35,126,0.3);
+  transition: transform 0.3s ease;
+}
+
+.minerva-logo:hover {
+  transform: scale(1.08);
+}
+
+.intro-text h3 {
+  margin: 0;
+  color: #1a237e;
+  font-size: 1.4rem;
+}
+
+.intro-text p {
+  color: #333;
+  font-size: 0.95rem;
+  margin-top: 6px;
+  line-height: 1.5;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(15px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+/* === Feedback === */
+.feedback-box {
+  background-color: #fff;
+  padding: 25px;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+  margin-top: 20px;
+  animation: fadeIn 0.6s ease-out;
+}
+
+.feedback-box label {
+  font-weight: 600;
+  color: #1a237e;
+  display: block;
+  margin-bottom: 10px;
+}
+
+.stars {
+  font-size: 28px;
+  color: #ccc;
+  cursor: pointer;
+  user-select: none;
+  margin-bottom: 15px;
+}
+
+.stars span.active {
+  color: #FFD700;
+  text-shadow: 0 0 8px rgba(255,215,0,0.6);
+}
+
+#feedback-text {
+  width: 100%;
+  min-height: 100px;
+  padding: 12px;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  resize: none;
+  font-size: 14px;
+  margin-bottom: 15px;
+}
+
+#feedback-text:focus {
+  border-color: #1a237e;
+  outline: none;
+}
+
+#feedback-submit {
+  background-color: #1a237e;
+  color: #fff;
+  border: none;
+  padding: 12px 20px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: background 0.3s ease;
+}
+
+#feedback-submit:hover {
+  background-color: #303f9f;
+}
+
+.feedback-message {
+  margin-top: 15px;
+  color: #2e7d32;
+  font-weight: 600;
+  opacity: 0;
+  transition: opacity 0.5s ease;
+}
+
+.hidden {
+  display: none;
+}
